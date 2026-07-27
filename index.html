@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XaliStudios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rojo-oscuro:#3d0000;
+    --rojo:#a80000;
+    --rojo-brillante:#e00000;
+    --negro:#0a0000;
+    --blanco:#fdf3f3;
+  }
+
+  *{box-sizing:border-box;}
+
+  body{
+    margin:0;
+    background:var(--negro);
+    color:var(--blanco);
+    font-family:'Pixelify Sans', sans-serif;
+    font-weight:700;
+    overflow-x:hidden;
+  }
+
+  img{ image-rendering:pixelated; }
+
+  /* ---------- BANNER ---------- */
+  .banner{
+    position:relative;
+    background:
+      repeating-conic-gradient(var(--rojo-oscuro) 0% 25%, var(--negro) 0% 50%) 0 0/60px 60px,
+      var(--negro);
+    padding:70px 20px 40px;
+    text-align:center;
+    overflow:hidden;
+  }
+
+  .banner::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(ellipse at center, rgba(224,0,0,.35), rgba(10,0,0,.85) 75%);
+    pointer-events:none;
+  }
+
+  .estrella{
+    position:absolute;
+    font-size:2.4rem;
+    color:transparent;
+    -webkit-text-stroke:2px var(--rojo-brillante);
+    filter:drop-shadow(0 0 6px var(--rojo-brillante));
+    user-select:none;
+    pointer-events:none;
+  }
+
+  .banner h1{
+    position:relative;
+    z-index:2;
+    font-family:'Silkscreen', 'Pixelify Sans', sans-serif;
+    font-size:clamp(2.2rem, 7vw, 4.5rem);
+    letter-spacing:6px;
+    margin:0;
+    color:var(--negro);
+    -webkit-text-stroke:2px var(--blanco);
+    text-shadow:
+      3px 3px 0 var(--rojo-brillante),
+      -1px -1px 0 var(--blanco);
+  }
+
+  .marca{
+    position:absolute;
+    top:14px;
+    left:16px;
+    font-family:'Silkscreen', sans-serif;
+    font-size:.9rem;
+    letter-spacing:2px;
+    color:var(--blanco);
+    text-shadow:1px 1px 0 var(--negro);
+    z-index:2;
+  }
+
+  /* ---------- PESTAÑAS (scallop) ---------- */
+  .tabs-wrap{
+    position:relative;
+    background:var(--rojo-oscuro);
+    padding-bottom:26px;
+  }
+  .tabs{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+    padding-top:10px;
+  }
+  .tab{
+    background:var(--blanco);
+    color:var(--negro);
+    padding:14px 34px;
+    border-radius:0 0 60px 60px / 0 0 40px 40px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:1.3rem;
+    text-decoration:none;
+    box-shadow:0 6px 0 rgba(0,0,0,.25);
+    transition:transform .15s ease;
+  }
+  .tab:hover{ transform:translateY(-4px); }
+  .tab img{ width:34px; height:34px; object-fit:contain; }
+
+  .scallop{
+    height:24px;
+    background:
+      radial-gradient(circle at 20px 0, transparent 22px, var(--negro) 23px) 0 0/40px 24px repeat-x;
+  }
+
+  /* ---------- CONTENIDO ---------- */
+  main{
+    max-width:1200px;
+    margin:0 auto;
+    padding:50px 24px 20px;
+  }
+
+  .grid-superior{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    margin-bottom:60px;
+  }
+  @media (max-width:760px){
+    .grid-superior{ grid-template-columns:1fr; }
+  }
+
+  .titulo-icono{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:24px;
+  }
+  .titulo-icono img{ width:44px; height:44px; object-fit:contain; }
+  .titulo-icono h2{
+    font-family:'Silkscreen', sans-serif;
+    font-size:2rem;
+    margin:0;
+    color:var(--blanco);
+  }
+
+  .servicios ul{
+    list-style:none;
+    padding:0;
+    margin:0;
+  }
+  .servicios li{
+    font-size:1.25rem;
+    padding:10px 0;
+    color:var(--blanco);
+  }
+  .servicios li::before{
+    content:"• ";
+    color:var(--rojo-brillante);
+  }
+
+  .sobre-mi{
+    text-align:center;
+  }
+  .sobre-mi-icons{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:16px;
+  }
+  .sobre-mi-icons img{ width:50px; height:50px; object-fit:contain; }
+  .sobre-mi p{
+    font-size:1.15rem;
+    line-height:1.9;
+    max-width:480px;
+    margin:20px auto 0;
+    color:var(--blanco);
+  }
+
+  .separador{
+    display:flex;
+    justify-content:flex-start;
+    margin:20px 0;
+  }
+  .separador img{
+    width:70px;
+    height:70px;
+    object-fit:contain;
+  }
+
+  .parrafo-central{
+    text-align:center;
+    font-size:1.2rem;
+    line-height:2;
+    max-width:920px;
+    margin:0 auto 60px;
+    color:var(--blanco);
+  }
+
+  .contacto-final{
+    display:flex;
+    align-items:flex-start;
+    gap:24px;
+    padding-bottom:60px;
+    flex-wrap:wrap;
+  }
+  .contacto-final img{
+    width:90px;
+    height:90px;
+    object-fit:contain;
+  }
+  .contacto-final h2{
+    font-family:'Silkscreen', sans-serif;
+    font-size:2rem;
+    margin:0 0 18px;
+  }
+  .contacto-final p{
+    font-size:1.1rem;
+    margin:6px 0;
+    text-align:center;
+  }
+  .datos-contacto{ width:100%; text-align:center; }
+
+  footer{
+    text-align:center;
+    padding:20px;
+    font-size:.8rem;
+    color:var(--rojo);
+  }
+
+  /* ---------- RESPONSIVE MÓVIL ---------- */
+  @media (max-width:600px){
+    .banner{ padding:56px 12px 30px; }
+    .marca{ font-size:.7rem; top:10px; left:10px; }
+    .banner h1{ letter-spacing:3px; font-size:clamp(1.6rem, 9vw, 2.6rem); }
+    .estrella{ font-size:1.2rem !important; }
+
+    .tabs{ gap:8px; }
+    .tab{ padding:10px 18px; font-size:1rem; }
+    .tab img{ width:26px; height:26px; }
+
+    main{ padding:34px 16px 10px; }
+    .grid-superior{ gap:36px; margin-bottom:40px; }
+
+    .titulo-icono h2{ font-size:1.5rem; }
+    .titulo-icono img{ width:34px; height:34px; }
+    .servicios li{ font-size:1.05rem; }
+
+    .sobre-mi h2{ font-size:1.5rem !important; }
+    .sobre-mi-icons img{ width:38px; height:38px; }
+    .sobre-mi p{ font-size:1rem; }
+
+    .separador img{ width:54px; height:54px; }
+    .parrafo-central{ font-size:1rem; line-height:1.8; margin-bottom:40px; }
+
+    .contacto-final{
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+    }
+    .contacto-final img{ width:70px; height:70px; }
+    .contacto-final h2{ font-size:1.6rem; }
+    .contacto-final p{ font-size:1rem; }
+  }
+
+  @media (max-width:380px){
+    .banner h1{ letter-spacing:1px; }
+    .tab{ padding:8px 14px; font-size:.9rem; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- BANNER SUPERIOR -->
+  <header class="banner">
+    <span class="marca">XaliStudios</span>
+
+    <!-- estrellas decorativas -->
+    <span class="estrella" style="top:10px; left:8%;">✦</span>
+    <span class="estrella" style="top:60px; left:20%; font-size:1.6rem;">✧</span>
+    <span class="estrella" style="top:20px; left:38%; font-size:1.8rem;">✧</span>
+    <span class="estrella" style="top:70px; left:52%; font-size:1.4rem;">✦</span>
+    <span class="estrella" style="top:15px; right:22%; font-size:3rem;">✧</span>
+    <span class="estrella" style="top:80px; right:8%; font-size:2rem;">✦</span>
+    <span class="estrella" style="top:5px; right:5%; font-size:1.6rem;">✧</span>
+    <span class="estrella" style="top:40px; left:2%; font-size:1.3rem;">✧</span>
+
+    <h1>BIENVENIDOS</h1>
+  </header>
+
+  <!-- PESTAÑAS -->
+  <nav class="tabs-wrap">
+    <div class="tabs">
+      <a href="#contacto" class="tab">
+        <img src="assets/telefono.png" alt="Contacto">
+        contacto
+      </a>
+      <a href="https://github.com/studiosxali-collab?tab=repositories">
+        <button>Proyectoa</button>
+        <img src="assets/fantasma.png" alt="Proyectos">
+        proyectos
+      </a>
+    </div>
+  </nav>
+  <div class="scallop"></div>
+
+  <main>
+    <section class="grid-superior">
+      <!-- SERVICIOS -->
+      <div class="servicios">
+        <div class="titulo-icono">
+          <img src="assets/moño.png" alt="">
+          <h2>servicios:</h2>
+        </div>
+        <ul>
+          <li>Landing Pages</li>
+          <li>Páginas para negocios</li>
+          <li>Portafolios</li>
+          <li>Blogs</li>
+          <li>Diseño responsive</li>
+          <li>Mantenimiento web</li>
+        </ul>
+      </div>
+
+      <!-- SOBRE MI -->
+      <div class="sobre-mi">
+        <div class="sobre-mi-icons">
+          <img src="assets/gatito.png" alt="">
+          <h2 style="font-family:'Silkscreen',sans-serif; font-size:2rem; margin:0;">SOBRE MI</h2>
+          <img src="assets/gatito.png" alt="" style="transform:scaleX(-1);">
+        </div>
+        <p>Hola soy Dalu, una desarrolladora web, me especializo en crear sitios web modernos, rápidos y adaptables para pequeños negocios o proyectos.</p>
+      </div>
+    </section>
+
+    <!-- PARRAFO CENTRAL -->
+    <div class="separador">
+      <img src="assets/fresa.png" alt="">
+    </div>
+    <p class="parrafo-central">
+      Trabajo con profesionalismo, en busca de experiencia y aprendizaje con el objetivo de seguir creciendo.
+      También busco la satisfacción de mis clientes, por lo que me comprometo a entregar un trabajo de calidad y a tiempo.
+    </p>
+
+    <!-- CONTACTO FINAL -->
+    <section class="contacto-final" id="contacto">
+      <img src="assets/telefono.png" alt="">
+      <div class="datos-contacto">
+        <h2>contacto:</h2>
+        <p>correo: studiosxali@gmail.com</p>
+        <p>Github: studiosxali-collab</p>
+        <p>Tiktok: @studiosxali</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>hecho con ♥ por XaliStudios</footer>
+
+</body>
+</html>
