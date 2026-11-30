@@ -383,23 +383,17 @@
   Enviar mensaje por WhatsApp
 </button>
 
-<script>
-  document.addEventListener("DOMContentLoaded", function () {
-    const btnWhatsapp = document.getElementById("btn-whatsapp");
 
-    btnWhatsapp.addEventListener("click", function () {
-      const telefono = "525636761635";
-      const mensaje = "Hola, me gustaría recibir más información.";
+<a
+  href="https://wa.me/525636761635?text=Hola%2C%20me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n."
+  target="_blank"
+  rel="noopener noreferrer"
+  class="tab"
+>
+  <img src="img/telefono.png" alt="WhatsApp">
+  Enviar mensaje por WhatsApp
+</a>
 
-      const url = "https://api.whatsapp.com/send?phone=" 
-        + telefono 
-        + "&text=" 
-        + encodeURIComponent(mensaje);
-
-      window.location.href = url;
-    });
-  });
-</script>
 
 
 
