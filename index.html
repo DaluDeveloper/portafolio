@@ -379,19 +379,28 @@
         <button id="btn-whatsapp" type="button">Enviar mensaje por WhatsApp</button>
 
 
+<button id="btn-whatsapp" type="button">
+  Enviar mensaje por WhatsApp
+</button>
+
 <script>
-  const btnWhatsapp = document.getElementById("btn-whatsapp");
+  document.addEventListener("DOMContentLoaded", function () {
+    const btnWhatsapp = document.getElementById("btn-whatsapp");
 
-  btnWhatsapp.addEventListener("click", () => {
-    // Número de México: 52 + 10 dígitos
-    const telefono = "525636761635";
-    const mensaje = "Hola, me gustaría recibir más información.";
+    btnWhatsapp.addEventListener("click", function () {
+      const telefono = "525636761635";
+      const mensaje = "Hola, me gustaría recibir más información.";
 
-    const url = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
+      const url = "https://api.whatsapp.com/send?phone=" 
+        + telefono 
+        + "&text=" 
+        + encodeURIComponent(mensaje);
 
-    window.open(url, "_blank", "noopener,noreferrer");
+      window.location.href = url;
+    });
   });
 </script>
+
 
 
 
