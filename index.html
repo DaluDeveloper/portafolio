@@ -376,9 +376,21 @@
       <img src="img/telefono.png" alt="">
       <div class="datos-contacto">
         <h2>contacto:</h2>
-        <p>correo: studiosxali@gmail.com</p>
-        <p>Github: studiosxali-collab</p>
-        <p>Tiktok: @studiosxali</p>
+        <button id="btn-whatsapp" type="button">Enviar mensaje por WhatsApp</button>
+
+<script>
+  const btnWhatsapp = document.getElementById("btn-whatsapp");
+
+  btnWhatsapp.addEventListener("click", () => {
+    // Incluye código de país sin '+' ni espacios (ejemplo México: 52 + 10 dígitos)
+    const telefono = 525636761635";
+    const mensaje = "Hola, me gustaría recibir más información.";
+    const url = `https://wa.me{telefono}?text=${encodeURIComponent(mensaje)}`;
+
+    window.open(url, "_blank", "noopener,noreferrer");
+  });
+</script>
+
       </div>
     </section>
   </main>
