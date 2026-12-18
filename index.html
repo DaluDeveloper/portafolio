@@ -3,395 +3,220 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>XaliStudios</title>
+<title>Dalu · Desarrolladora web | XaliStudios</title>
+<meta name="description" content="Portafolio de Dalu, desarrolladora web estudiante de preparatoria. Landing pages, páginas para negocios y portafolios.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --rojo-oscuro:#3d0000;
-    --rojo:#a80000;
-    --rojo-brillante:#e00000;
-    --negro:#0a0000;
-    --blanco:#fdf3f3;
+    --negro:#7a0c1a;
+    --panel:#8c1a29;
+    --rojo-oscuro:#9b2d3a;
+    --rojo:#b34d57;
+    --rojo-brillante:#d47c85;
+    --gris:#f0cdd2;
+    --blanco:#fff3f4;
   }
-
   *{box-sizing:border-box;}
-
+  html{scroll-behavior:smooth; scroll-padding-top:70px;}
   body{
-    margin:0;
-    background:var(--negro);
-    color:var(--blanco);
-    font-family:'Pixelify Sans', sans-serif;
-    font-weight:700;
-    overflow-x:hidden;
+    margin:0; background:var(--negro); color:var(--blanco);
+    font-family:'Pixelify Sans', sans-serif; font-weight:400;
+    font-size:1.1rem; line-height:1.7; overflow-x:hidden;
   }
+  img{image-rendering:pixelated; max-width:100%;}
+  a{color:inherit;}
+  :focus-visible{outline:3px solid var(--rojo-brillante); outline-offset:3px;}
+  h1,h2,h3{font-family:'Silkscreen','Pixelify Sans',sans-serif; margin:0; line-height:1.2;}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 24px;}
 
-  img{ image-rendering:pixelated; }
+  /* NAV */
+  .nav{
+    position:sticky; top:0; z-index:10; background:rgba(122,12,26,.95);
+    border-bottom:2px solid var(--rojo-oscuro);
+  }
+  .nav .wrap{display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:56px; flex-wrap:wrap;}
+  .logo{font-family:'Silkscreen',sans-serif; font-weight:700; letter-spacing:2px; text-decoration:none;}
+  .nav ul{display:flex; gap:6px; list-style:none; margin:0; padding:0; flex-wrap:wrap;}
+  .nav ul a{display:block; padding:6px 12px; text-decoration:none; border:2px solid transparent;}
+  .nav ul a:hover{border-color:var(--rojo-brillante);}
 
-  /* ---------- BANNER ---------- */
-  .banner{
-    position:relative;
+  /* HERO */
+  .hero{
+    position:relative; overflow:hidden; text-align:center; padding:84px 0 72px;
     background:
-      repeating-conic-gradient(var(--rojo-oscuro) 0% 25%, var(--negro) 0% 50%) 0 0/60px 60px,
-      var(--negro);
-    padding:70px 20px 40px;
-    text-align:center;
-    overflow:hidden;
+      repeating-conic-gradient(var(--rojo-oscuro) 0% 25%, var(--negro) 0% 50%) 0 0/60px 60px;
   }
-
-  .banner::before{
-    content:"";
-    position:absolute;
-    inset:0;
-    background:radial-gradient(ellipse at center, rgba(224,0,0,.35), rgba(10,0,0,.85) 75%);
-    pointer-events:none;
+  .hero::before{
+    content:""; position:absolute; inset:0;
+    background:radial-gradient(ellipse at center, rgba(122,12,26,.45), rgba(122,12,26,.9) 80%);
   }
-
+  .hero .wrap{position:relative;}
   .estrella{
-    position:absolute;
-    font-size:2.4rem;
-    color:transparent;
-    -webkit-text-stroke:2px var(--rojo-brillante);
-    filter:drop-shadow(0 0 6px var(--rojo-brillante));
-    user-select:none;
-    pointer-events:none;
+    position:absolute; color:transparent; -webkit-text-stroke:2px var(--rojo-brillante);
+    filter:drop-shadow(0 0 6px var(--rojo-brillante)); pointer-events:none; user-select:none;
   }
-
-  .banner h1{
-    position:relative;
-    z-index:2;
-    font-family:'Silkscreen', 'Pixelify Sans', sans-serif;
-    font-size:clamp(2.2rem, 7vw, 4.5rem);
-    letter-spacing:6px;
-    margin:0;
-    color:var(--negro);
+  .hero h1{
+    font-size:clamp(2.2rem,8vw,4.6rem); letter-spacing:4px; color:var(--negro);
     -webkit-text-stroke:2px var(--blanco);
-    text-shadow:
-      3px 3px 0 var(--rojo-brillante),
-      -1px -1px 0 var(--blanco);
+    text-shadow:4px 4px 0 var(--rojo-brillante);
   }
+  .rol{font-size:clamp(1.15rem,3vw,1.5rem); margin:22px 0 6px; font-weight:600;}
+  .estudiante{color:var(--gris); margin:0 auto; max-width:540px;}
+  .acciones{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:32px;}
 
-  .marca{
-    position:absolute;
-    top:14px;
-    left:16px;
-    font-family:'Silkscreen', sans-serif;
-    font-size:.9rem;
-    letter-spacing:2px;
-    color:var(--blanco);
-    text-shadow:1px 1px 0 var(--negro);
-    z-index:2;
+  .btn{
+    display:inline-flex; align-items:center; gap:10px; padding:10px 22px;
+    background:var(--blanco); color:var(--negro); text-decoration:none; font-weight:600;
+    border:2px solid var(--blanco); border-radius:0 0 30px 30px / 0 0 20px 20px;
+    box-shadow:0 4px 0 var(--rojo-brillante); transition:transform .15s;
   }
+  .btn:hover{transform:translateY(-3px);}
+  .btn.sec{background:transparent; color:var(--blanco); box-shadow:0 4px 0 var(--rojo);}
+  .btn img{width:24px; height:24px; object-fit:contain;}
 
-  /* ---------- PESTAÑAS (scallop) ---------- */
-  .tabs-wrap{
-    position:relative;
-    background:var(--rojo-oscuro);
-    padding-bottom:18px;
-  }
-  .tabs{
-    display:flex;
-    justify-content:center;
-    gap:10px;
-    flex-wrap:wrap;
-    padding-top:8px;
-  }
-  .tab{
-    background:var(--blanco);
-    color:var(--negro);
-    padding:10px 22px;
-    border-radius:0 0 46px 46px / 0 0 28px 28px;
-    display:flex;
-    align-items:center;
-    gap:10px;
-    font-size:1rem;
-    text-decoration:none;
-    box-shadow:0 4px 0 rgba(0,0,0,.2);
-    transition:transform .15s ease;
-  }
-  .tab:hover{ transform:translateY(-3px); }
-  .tab img{ width:28px; height:28px; object-fit:contain; }
+  /* SECCIONES */
+  section{padding:68px 0 8px;}
+  .titulo{display:flex; align-items:center; gap:14px; margin-bottom:12px;}
+  .titulo img{width:40px; height:40px; object-fit:contain;}
+  .titulo h2{font-size:1.8rem;}
+  .intro{color:var(--gris); max-width:620px; margin:0 0 30px;}
 
-  .scallop{
-    height:24px;
-    background:
-      radial-gradient(circle at 20px 0, transparent 22px, var(--negro) 23px) 0 0/40px 24px repeat-x;
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:22px;}
+  .card{
+    background:var(--panel); border:2px solid var(--rojo-oscuro);
+    border-top:6px solid var(--rojo-brillante); padding:22px; display:flex; flex-direction:column;
   }
+  .card h3{font-size:1.15rem; margin-bottom:10px;}
+  .card p{margin:0 0 18px; color:var(--gris);}
+  .card .btn{align-self:flex-start; margin-top:auto;}
+  .etiquetas{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 18px; padding:0; list-style:none;}
+  .etiquetas li{border:2px solid var(--rojo); padding:0 10px; font-size:.95rem;}
 
-  /* ---------- CONTENIDO ---------- */
-  main{
-    max-width:1200px;
-    margin:0 auto;
-    padding:50px 24px 20px;
-  }
+  .servicios-lista{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px 30px;}
+  .servicios-lista li{padding:10px 0; border-bottom:2px dashed var(--rojo-oscuro);}
+  .servicios-lista li::before{content:"✦ "; color:var(--rojo-brillante);}
 
-  .grid-superior{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:40px;
-    margin-bottom:60px;
-  }
-  @media (max-width:760px){
-    .grid-superior{ grid-template-columns:1fr; }
-  }
+  .sobre{display:grid; grid-template-columns:auto 1fr; gap:28px; align-items:center;}
+  .sobre img{width:96px; height:96px; object-fit:contain;}
+  .sobre p{margin:0 0 12px;}
+  @media (max-width:600px){ .sobre{grid-template-columns:1fr; text-align:center; justify-items:center;} }
 
-  .titulo-icono{
-    display:flex;
-    align-items:center;
-    gap:14px;
-    margin-bottom:24px;
+  .contacto{
+    text-align:center; background:var(--panel); border:2px solid var(--rojo-oscuro);
+    padding:42px 24px; margin-bottom:68px;
   }
-  .titulo-icono img{ width:44px; height:44px; object-fit:contain; }
-  .titulo-icono h2{
-    font-family:'Silkscreen', sans-serif;
-    font-size:2rem;
-    margin:0;
-    color:var(--blanco);
-  }
+  .contacto p{max-width:520px; margin:0 auto 24px; color:var(--gris);}
 
-  .servicios ul{
-    list-style:none;
-    padding:0;
-    margin:0;
-  }
-  .servicios li{
-    font-size:1.25rem;
-    padding:10px 0;
-    color:var(--blanco);
-  }
-  .servicios li::before{
-    content:"• ";
-    color:var(--rojo-brillante);
-  }
+  footer{border-top:2px solid var(--rojo-oscuro); text-align:center; padding:24px; font-size:.9rem; color:var(--gris);}
+  footer span{color:var(--rojo-brillante);}
 
-  .sobre-mi{
-    text-align:center;
-  }
-  .sobre-mi-icons{
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    gap:16px;
-  }
-  .sobre-mi-icons img{ width:50px; height:50px; object-fit:contain; }
-  .sobre-mi p{
-    font-size:1.15rem;
-    line-height:1.9;
-    max-width:480px;
-    margin:20px auto 0;
-    color:var(--blanco);
-  }
-
-  .separador{
-    display:flex;
-    justify-content:flex-start;
-    margin:20px 0;
-  }
-  .separador img{
-    width:70px;
-    height:70px;
-    object-fit:contain;
-  }
-
-  .parrafo-central{
-    text-align:center;
-    font-size:1.2rem;
-    line-height:2;
-    max-width:920px;
-    margin:0 auto 60px;
-    color:var(--blanco);
-  }
-
-  .contacto-final{
-    display:flex;
-    align-items:flex-start;
-    gap:24px;
-    padding-bottom:60px;
-    flex-wrap:wrap;
-  }
-  .contacto-final img{
-    width:90px;
-    height:90px;
-    object-fit:contain;
-  }
-  .contacto-final h2{
-    font-family:'Silkscreen', sans-serif;
-    font-size:2rem;
-    margin:0 0 18px;
-  }
-  .contacto-final p{
-    font-size:1.1rem;
-    margin:6px 0;
-    text-align:center;
-  }
-  .datos-contacto{ width:100%; text-align:center; }
-
-  footer{
-    text-align:center;
-    padding:20px;
-    font-size:.8rem;
-    color:var(--rojo);
-  }
-
-  /* ---------- RESPONSIVE MÓVIL ---------- */
   @media (max-width:600px){
-    .banner{ padding:56px 12px 30px; }
-    .marca{ font-size:.7rem; top:10px; left:10px; }
-    .banner h1{ letter-spacing:3px; font-size:clamp(1.6rem, 9vw, 2.6rem); }
-    .estrella{ font-size:1.2rem !important; }
-
-    .tabs{ gap:8px; }
-    .tab{ padding:10px 18px; font-size:1rem; }
-    .tab img{ width:26px; height:26px; }
-
-    main{ padding:34px 16px 10px; }
-    .grid-superior{ gap:36px; margin-bottom:40px; }
-
-    .titulo-icono h2{ font-size:1.5rem; }
-    .titulo-icono img{ width:34px; height:34px; }
-    .servicios li{ font-size:1.05rem; }
-
-    .sobre-mi h2{ font-size:1.5rem !important; }
-    .sobre-mi-icons img{ width:38px; height:38px; }
-    .sobre-mi p{ font-size:1rem; }
-
-    .separador img{ width:54px; height:54px; }
-    .parrafo-central{ font-size:1rem; line-height:1.8; margin-bottom:40px; }
-
-    .contacto-final{
-      flex-direction:column;
-      align-items:center;
-      text-align:center;
-    }
-    .contacto-final img{ width:70px; height:70px; }
-    .contacto-final h2{ font-size:1.6rem; }
-    .contacto-final p{ font-size:1rem; }
+    .hero{padding:60px 0 52px;}
+    .estrella{font-size:1.2rem !important;}
+    .titulo h2{font-size:1.4rem;}
+    section{padding-top:52px;}
   }
-
-  @media (max-width:380px){
-    .banner h1{ letter-spacing:1px; }
-    .tab{ padding:8px 14px; font-size:.9rem; }
-  }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} .btn{transition:none;} }
 </style>
 </head>
 <body>
 
-  <!-- BANNER SUPERIOR -->
-  <header class="banner">
-    <span class="marca">XaliStudios</span>
+<header class="nav">
+  <div class="wrap">
+    <a href="#inicio" class="logo">XaliStudios</a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 
-    <!-- estrellas decorativas -->
-    <span class="estrella" style="top:10px; left:8%;">✦</span>
-    <span class="estrella" style="top:60px; left:20%; font-size:1.6rem;">✧</span>
-    <span class="estrella" style="top:20px; left:38%; font-size:1.8rem;">✧</span>
-    <span class="estrella" style="top:70px; left:52%; font-size:1.4rem;">✦</span>
-    <span class="estrella" style="top:15px; right:22%; font-size:3rem;">✧</span>
-    <span class="estrella" style="top:80px; right:8%; font-size:2rem;">✦</span>
-    <span class="estrella" style="top:5px; right:5%; font-size:1.6rem;">✧</span>
-    <span class="estrella" style="top:40px; left:2%; font-size:1.3rem;">✧</span>
-
-    <h1>BIENVENIDOS</h1>
-  </header>
-
-  <!-- PESTAÑAS -->
-  <nav class="tabs-wrap">
-    <div class="tabs">
-      <a href="#contacto" class="tab">
-        <img src="img/telefono.png" alt="Contacto">
-        contacto
-      </a>
-      <a href="#proyectos" class="tab">
-        <img src="img/fantasma.png" alt="Proyectos">
-        proyectos
-      </a>
-    </div>
-  </nav>
-  <div class="scallop"></div>
-
-  <main>
-    <section class="grid-superior">
-      <!-- SERVICIOS -->
-      <div class="servicios">
-        <div class="titulo-icono">
-          <img src="img/moño.png" alt="">
-          <h2>servicios:</h2>
-        </div>
-        <ul>
-          <li>Landing Pages</li>
-          <li>Páginas para negocios</li>
-          <li>Portafolios</li>
-          <li>Blogs</li>
-          <li>Diseño responsive</li>
-          <li>Mantenimiento web</li>
-        </ul>
+<main id="inicio">
+  <div class="hero">
+    <span class="estrella" style="top:16px; left:8%; font-size:2.4rem;" aria-hidden="true">✦</span>
+    <span class="estrella" style="top:90px; left:20%; font-size:1.6rem;" aria-hidden="true">✧</span>
+    <span class="estrella" style="top:30px; left:42%; font-size:1.6rem;" aria-hidden="true">✧</span>
+    <span class="estrella" style="top:24px; right:18%; font-size:2.8rem;" aria-hidden="true">✧</span>
+    <span class="estrella" style="bottom:36px; right:8%; font-size:2rem;" aria-hidden="true">✦</span>
+    <span class="estrella" style="bottom:50px; left:5%; font-size:1.4rem;" aria-hidden="true">✧</span>
+    <div class="wrap">
+      <h1>Hola, soy Dalu</h1>
+      <p class="rol">Desarrolladora web</p>
+      <p class="estudiante">Estudiante de preparatoria creando sitios modernos, rápidos y adaptables para pequeños negocios y proyectos.</p>
+      <div class="acciones">
+        <a href="#proyectos" class="btn"><img src="img/fantasma.png" alt="" onerror="this.remove()">Ver proyectos</a>
+        <a href="#contacto" class="btn sec">Contactar</a>
       </div>
+    </div>
+  </div>
 
-      <!-- SOBRE MI -->
-      <div class="sobre-mi">
-        <div class="sobre-mi-icons">
-          <img src="img/gatito.png" alt="">
-          <h2 style="font-family:'Silkscreen',sans-serif; font-size:2rem; margin:0;">SOBRE MI</h2>
-          <img src="img/gatito.png" alt="" style="transform:scaleX(-1);">
-        </div>
-        <p>Hola soy Dalu, una desarrolladora web, me especializo en crear sitios web modernos, rápidos y adaptables para pequeños negocios o proyectos.</p>
+  <div class="wrap">
+    <!-- SERVICIOS -->
+    <section id="servicios">
+      <div class="titulo"><img src="img/moño.png" alt="" onerror="this.remove()"><h2>Servicios</h2></div>
+      <p class="intro">Lo que puedo hacer por tu negocio o proyecto.</p>
+      <ul class="servicios-lista">
+        <li>Landing pages</li>
+        <li>Páginas para negocios</li>
+        <li>Portafolios</li>
+        <li>Blogs</li>
+        <li>Diseño responsive</li>
+        <li>Mantenimiento web</li>
+      </ul>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section id="proyectos">
+      <div class="titulo"><img src="img/fantasma.png" alt="" onerror="this.remove()"><h2>Proyectos</h2></div>
+      <p class="intro">Plantillas de ejemplo que hice para mostrar cómo podría verse tu sitio.</p>
+      <div class="cards">
+        <article class="card">
+          <h3>Cafetería</h3>
+          <ul class="etiquetas"><li>HTML</li><li>CSS</li><li>Responsive</li></ul>
+          <p>Página tipo menú que muestra los servicios, horarios y datos de contacto del negocio.</p>
+          <a href="https://daludeveloper.github.io/cafeteria/" class="btn" target="_blank" rel="noopener noreferrer"><img src="img/chinche.png" alt="" onerror="this.remove()">Ver plantilla</a>
+        </article>
+        <article class="card">
+          <h3>Restaurante</h3>
+          <ul class="etiquetas"><li>HTML</li><li>CSS</li><li>WhatsApp</li></ul>
+          <p>Landing page con los datos del negocio y un botón para enviar mensaje directo por WhatsApp.</p>
+          <a href="https://daludeveloper.github.io/restaurante/" class="btn" target="_blank" rel="noopener noreferrer"><img src="img/chinche.png" alt="" onerror="this.remove()">Ver plantilla</a>
+        </article>
       </div>
     </section>
 
-    <!-- PARRAFO CENTRAL -->
-    <div class="separador">
-      <img src="img/fresa.png" alt="">
-    </div>
-    <p class="parrafo-central">
-      Trabajo con profesionalismo, en busca de experiencia y aprendizaje con el objetivo de seguir creciendo.
-      También busco la satisfacción de mis clientes, por lo que me comprometo a entregar un trabajo de calidad y a tiempo.
-    </p>
-    
-    <!-- POYECTOS  -->
-    <div class="proyectos" id="proyectos">
-        <div class="titulo-icono">
-          <img src="img/fantasma.png" alt="">
-          <h2>Proyectos</h2>
+    <!-- SOBRE MI -->
+    <section id="sobre-mi">
+      <div class="titulo"><img src="img/gatito.png" alt="" onerror="this.remove()"><h2>Sobre mí</h2></div>
+      <div class="sobre">
+        <img src="img/gatito.png" alt="" onerror="this.remove()">
+        <div>
+          <p>Soy Dalu, desarrolladora web y estudiante de preparatoria. Me especializo en crear sitios modernos, rápidos y adaptables para pequeños negocios o proyectos.</p>
+          <p>Trabajo con profesionalismo y sigo aprendiendo en cada proyecto. Me importa que mis clientes queden satisfechos, así que me comprometo a entregar un trabajo de calidad y a tiempo.</p>
         </div>
-        <h3>Cafeteria</h3>
-        <p>Ejemplo de una pagina tipo menu donde se muestran los servicios, horarios y contacto del 
-          negocios.
-        </p>
-        <a href="https://daludeveloper.github.io/cafeteria/" class="tab">
-        <img src="img/chinche.png" alt="Proyectos">
-        Ver plantilla
-      </a>
-
-      <h3>Restaurante</h3>
-      <p>Ejemlpo de una Landing Page donde se muestrran los datos del negocio junto la opcion
-        de mandar mensaje directo al WhatsApp mediante un boton
-      </p>
-      <a href="https://daludeveloper.github.io/restaurante/" class="tab">
-        <img src="img/chinche.png" alt="Proyectos">
-        Ver plantilla
-      </a>
-    </div>
-    
-    <!-- CONTACTO FINAL -->
-    <section class="contacto-final" id="contacto">
-      <img src="img/telefono.png" alt="">
-      <div class="datos-contacto">
-        <h2>contacto:</h2>
-     
-<a
-  href="https://wa.me/525636761635?text=Hola%2C%20me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n."
-  target="_blank"
-  rel="noopener noreferrer"
-  class="tab"
->
-  <img src="img/telefono.png" alt="WhatsApp">
-  Enviar mensaje por WhatsApp
-</a>
-
       </div>
     </section>
-  </main>
 
-  <footer>hecho con ♥ por Dalu</footer>
+    <!-- CONTACTO -->
+    <section id="contacto">
+      <div class="contacto">
+        <div class="titulo" style="justify-content:center;"><img src="img/telefono.png" alt="" onerror="this.remove()"><h2>Contacto</h2></div>
+        <p>¿Tienes un proyecto en mente? Escríbeme y te respondo con gusto.</p>
+        <a href="https://wa.me/525636761635?text=Hola%2C%20me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener noreferrer" class="btn">
+          <img src="img/telefono.png" alt="" onerror="this.remove()">Enviar mensaje por WhatsApp
+        </a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>Hecho con <span>♥</span> por Dalu · XaliStudios</footer>
 
 </body>
 </html>
